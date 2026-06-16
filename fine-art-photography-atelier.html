@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nocturne Atelier</title>
+  <meta name="description" content="Fine-art photography portfolio and print storefront with limited-edition tracking." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root,[data-theme="light"]{--text-xs:clamp(.75rem,.7rem + .25vw,.875rem);--text-sm:clamp(.875rem,.8rem + .35vw,1rem);--text-base:clamp(1rem,.95rem + .25vw,1.125rem);--text-lg:clamp(1.125rem,1rem + .75vw,1.5rem);--text-xl:clamp(1.5rem,1.2rem + 1.25vw,2.25rem);--text-2xl:clamp(2rem,1.2rem + 2.5vw,3.5rem);--space-2:.5rem;--space-3:.75rem;--space-4:1rem;--space-5:1.25rem;--space-6:1.5rem;--space-8:2rem;--space-10:2.5rem;--space-12:3rem;--space-16:4rem;--space-20:5rem;--radius-sm:.4rem;--radius-md:.7rem;--radius-lg:1rem;--radius-xl:1.4rem;--radius-full:999px;--bg:#f3efe8;--surface:#faf7f2;--surface-2:#f6f0e8;--line:rgba(35,29,23,.12);--text:#231d17;--muted:#6e665f;--faint:#a0968d;--primary:#5a5046;--primary-2:#443c35;--inverse:#f8f4ef;--ok:#4c7458;--shadow:0 18px 50px rgba(22,18,14,.08);--font-display:'Cormorant Garamond',serif;--font-body:'Manrope',sans-serif;--width:1220px}
+    [data-theme="dark"]{--bg:#141312;--surface:#1a1817;--surface-2:#211e1c;--line:rgba(235,229,221,.11);--text:#ebe5dd;--muted:#afa59b;--faint:#6b635b;--primary:#cabaa3;--primary-2:#e2d5c4;--inverse:#171412;--ok:#7aa284;--shadow:0 22px 60px rgba(0,0,0,.34)}
+    *{box-sizing:border-box;margin:0;padding:0} html{scroll-behavior:smooth} body{font-family:var(--font-body);font-size:var(--text-base);background:radial-gradient(circle at top left,rgba(202,186,163,.08),transparent 26%),var(--bg);color:var(--text);line-height:1.6} img,svg{display:block;max-width:100%} a{text-decoration:none;color:inherit} button,input,textarea,select{font:inherit;color:inherit} button{cursor:pointer;background:none;border:none} :focus-visible{outline:2px solid var(--primary);outline-offset:3px;border-radius:var(--radius-sm)} .shell{width:min(100%,var(--width));margin:auto;padding:0 var(--space-4)} .skip{position:absolute;left:var(--space-4);top:-100%;background:var(--surface);padding:var(--space-3) var(--space-4);border-radius:var(--radius-md)} .skip:focus{top:var(--space-4)}
+    .header{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 78%,transparent);backdrop-filter:blur(18px);border-bottom:1px solid var(--line)} .header-inner{width:min(100%,var(--width));margin:auto;padding:var(--space-4);display:flex;justify-content:space-between;align-items:center;gap:var(--space-4)} .brand{display:flex;align-items:center;gap:var(--space-3);min-height:44px}.mark{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;color:var(--primary)} .brand strong{display:block;font-family:var(--font-display);font-size:var(--text-lg);font-weight:600;line-height:1}.brand span{font-size:var(--text-xs);letter-spacing:.22em;text-transform:uppercase;color:var(--muted)} .nav{display:flex;gap:1.2rem;flex-wrap:wrap}.nav a{min-height:44px;display:inline-flex;align-items:center;color:var(--muted);font-size:var(--text-sm)}
+    .btn,.btn-ghost,.btn-outline,.icon{min-height:44px;border-radius:var(--radius-full);transition:all .18s cubic-bezier(.16,1,.3,1)} .btn{background:var(--primary);color:var(--inverse);padding:0 1rem}.btn:hover{transform:translateY(-1px);background:var(--primary-2)} .btn-outline,.btn-ghost{border:1px solid var(--line);padding:0 1rem;background:color-mix(in srgb,var(--surface) 82%,transparent)} .btn-outline:hover,.btn-ghost:hover,.icon:hover{transform:translateY(-1px)} .icon{width:44px;border:1px solid var(--line);display:grid;place-items:center;background:color-mix(in srgb,var(--surface) 82%,transparent)}
+    .hero{padding:clamp(3rem,8vw,6rem) 0 4rem}.hero-grid{display:grid;gap:2rem;align-items:end}.eyebrow{font-size:var(--text-xs);text-transform:uppercase;letter-spacing:.22em;color:var(--muted);margin-bottom:1rem}.hero h1{font-family:var(--font-display);font-weight:500;line-height:.93;font-size:clamp(3rem,5.8vw,6.5rem);max-width:10ch;margin-bottom:1rem}.hero p{max-width:58ch;color:var(--muted)} .hero-actions{display:flex;gap:.8rem;flex-wrap:wrap;margin-top:1.4rem}
+    .hero-panel{position:relative;min-height:72dvh;overflow:hidden;border:1px solid var(--line);border-radius:calc(var(--radius-xl) + 4px);background:#0d0d0d;box-shadow:var(--shadow)} .hero-slide{position:absolute;inset:0;opacity:0;background-size:cover;background-position:center;transition:opacity 1.1s cubic-bezier(.16,1,.3,1)} .hero-slide.active{opacity:1} .hero-overlay{position:absolute;inset:0;display:flex;justify-content:space-between;align-items:flex-end;padding:clamp(1.25rem,4vw,2rem);background:linear-gradient(180deg,rgba(0,0,0,.08),rgba(0,0,0,.76))} .hero-meta strong{display:block;font-family:var(--font-display);font-size:var(--text-xl);font-weight:500;color:#fff}.hero-meta span,.hero-counter{color:rgba(255,255,255,.78);font-size:var(--text-sm)}
+    .section{padding:clamp(3rem,7vw,5rem) 0;border-top:1px solid color-mix(in srgb,var(--line) 88%,transparent)} .section-head{display:grid;gap:.75rem;margin-bottom:2rem}.section-head h2{font-family:var(--font-display);font-weight:500;line-height:.98;font-size:var(--text-2xl)} .section-head p{max-width:60ch;color:var(--muted)}
+    .panel{background:color-mix(in srgb,var(--surface) 92%,transparent);border:1px solid var(--line);border-radius:var(--radius-xl);box-shadow:0 8px 24px rgba(0,0,0,.04)} .two{display:grid;gap:1.25rem}.list{list-style:none;display:grid;gap:1rem;padding:1.5rem}.list li{display:grid;gap:.35rem;padding-bottom:1rem;border-bottom:1px solid color-mix(in srgb,var(--line) 88%,transparent)} .list li:last-child{border-bottom:none;padding-bottom:0}.list strong{font-size:var(--text-sm);text-transform:uppercase;letter-spacing:.15em;color:var(--muted)}
+    .tabs{display:flex;gap:.6rem;flex-wrap:wrap;margin-bottom:1.25rem}.tab{min-height:44px;padding:0 1rem;border-radius:var(--radius-full);border:1px solid var(--line);color:var(--muted)} .tab.active{background:var(--primary);color:var(--inverse);border-color:var(--primary)}
+    .gallery{display:grid;grid-template-columns:repeat(12,1fr);gap:1rem}.card{grid-column:span 12;position:relative;overflow:hidden;min-height:320px;border-radius:var(--radius-xl);border:1px solid var(--line);background:var(--surface);cursor:zoom-in;transition:transform .18s cubic-bezier(.16,1,.3,1),box-shadow .18s cubic-bezier(.16,1,.3,1)} .card:hover{transform:translateY(-2px);box-shadow:var(--shadow)} .card img{width:100%;height:100%;aspect-ratio:4/5;object-fit:cover} .cap{position:absolute;inset:auto 0 0 0;padding:1rem;background:linear-gradient(180deg,transparent,rgba(0,0,0,.82));display:flex;justify-content:space-between;align-items:end;color:#fff;gap:1rem}.cap strong{font-family:var(--font-display);font-weight:500;font-size:var(--text-lg);line-height:1} .cap span{font-size:var(--text-xs);text-transform:uppercase;letter-spacing:.16em;color:rgba(255,255,255,.72)}
+    .prints{display:grid;gap:1.2rem}.print{display:grid;background:color-mix(in srgb,var(--surface) 92%,transparent);border:1px solid var(--line);border-radius:var(--radius-xl);overflow:hidden}.print-visual{position:relative;min-height:320px;background:var(--surface-2)} .print-visual img{width:100%;height:100%;aspect-ratio:5/4;object-fit:cover}.pill{position:absolute;left:1rem;top:1rem;min-height:36px;display:inline-flex;align-items:center;padding:0 .85rem;border-radius:var(--radius-full);background:rgba(0,0,0,.55);color:#fff;font-size:var(--text-xs);letter-spacing:.14em;text-transform:uppercase;backdrop-filter:blur(10px)} .print-body{padding:1.25rem;display:grid;gap:1rem}.topline{display:flex;justify-content:space-between;align-items:start;gap:1rem}.topline h3{font-family:var(--font-display);font-weight:500;font-size:var(--text-xl);line-height:1}.price{font-size:var(--text-sm);color:var(--muted);white-space:nowrap}.muted{color:var(--muted)} .opt-grid,.row{display:grid;gap:1rem}.field{display:grid;gap:.45rem}.field label{font-size:var(--text-xs);text-transform:uppercase;letter-spacing:.14em;color:var(--muted)} .field input,.field textarea,.field select{width:100%;min-height:48px;border-radius:var(--radius-md);border:1px solid var(--line);background:var(--surface-2);padding:0 1rem}.field textarea{min-height:150px;padding:1rem;resize:vertical}.status{display:flex;gap:.7rem;align-items:center;flex-wrap:wrap;font-size:var(--text-sm);color:var(--muted)} .status strong{color:var(--text)} .dot{width:10px;height:10px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 6px color-mix(in srgb,var(--ok) 18%,transparent)} .dot.sold{background:#8b5b5b;box-shadow:0 0 0 6px rgba(139,91,91,.16)} .split{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap}
+    .contact{display:grid;gap:1.25rem}.contact-grid{display:grid;gap:1.5rem;padding:1.5rem}.admin{padding:1.5rem;display:grid;gap:1rem}.mini{font-size:var(--text-sm);color:var(--muted)} .log{display:grid;gap:.8rem}.log-item{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;padding:.8rem 0;border-bottom:1px solid color-mix(in srgb,var(--line) 88%,transparent);font-size:var(--text-sm)} .footer{padding:2rem 0 4rem;color:var(--muted);font-size:var(--text-sm)} .footer-inner{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;border-top:1px solid color-mix(in srgb,var(--line) 88%,transparent);padding-top:1.5rem}
+    .lightbox{position:fixed;inset:0;z-index:90;background:rgba(7,7,7,.94);display:none;align-items:center;justify-content:center;padding:1rem}.lightbox.open{display:flex}.lightbox-inner{width:min(100%,1260px);display:grid;gap:1rem}.light-top{display:flex;justify-content:space-between;gap:1rem;align-items:center;color:rgba(255,255,255,.86)} .light-fig{background:#111;border-radius:var(--radius-xl);overflow:hidden;border:1px solid rgba(255,255,255,.1)} .light-fig img{width:100%;max-height:78dvh;object-fit:contain;margin:auto}.light-controls{display:flex;gap:.5rem}.light-btn{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);color:#fff}
+    .fade{opacity:1}@supports (animation-timeline:view()){.fade{opacity:0;animation:fade linear both;animation-timeline:view();animation-range:entry 0% entry 45%}@keyframes fade{to{opacity:1}}}
+    @media (min-width:760px){.hero-grid{grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr)}.two{grid-template-columns:minmax(0,1.1fr) minmax(320px,.9fr)}.card:nth-child(5n+1){grid-column:span 7}.card:nth-child(5n+2){grid-column:span 5}.card:nth-child(5n+3),.card:nth-child(5n+4),.card:nth-child(5n+5){grid-column:span 4}.prints{grid-template-columns:repeat(2,minmax(0,1fr))}.contact{grid-template-columns:minmax(0,1.1fr) minmax(320px,.9fr)}.contact-grid{grid-template-columns:minmax(240px,.8fr) minmax(0,1.2fr)}.row{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media (max-width:759px){.nav{display:none}.brand span{display:none}.hero-panel{min-height:58dvh}.btn,.btn-outline,.btn-ghost{justify-content:center}}
+    @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="header">
+    <div class="header-inner">
+      <a class="brand" href="#home" aria-label="Go to homepage">
+        <span class="mark" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35"><circle cx="12" cy="12" r="8.5"></circle><path d="M12 3.5C13.6 6.8 16.2 9.4 20.5 12C16.2 14.6 13.6 17.2 12 20.5C10.4 17.2 7.8 14.6 3.5 12C7.8 9.4 10.4 6.8 12 3.5Z"></path></svg>
+        </span>
+        <span><strong>Nocturne Atelier</strong><span>Fine Art Photography</span></span>
+      </a>
+      <nav class="nav" aria-label="Primary">
+        <a href="#portfolio">Portfolio</a>
+        <a href="#prints">Prints</a>
+        <a href="#contact">Contact</a>
+        <a href="#delivery">Process</a>
+      </nav>
+      <button class="icon" data-theme-toggle aria-label="Switch theme">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 12.79A9 9 0 1 1 11.21 3A7.2 7.2 0 0 0 21 12.79Z"></path></svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero shell" id="home">
+      <div class="hero-grid">
+        <div class="fade">
+          <div class="eyebrow">Symbolic · Quiet · Editioned</div>
+          <h1>Where each image is given room to become ritual.</h1>
+          <p>A minimal fine-art photography site with fullscreen series viewing, refined print configuration, and limited-edition tracking that stays calm, precise, and collector-friendly.</p>
+          <div class="hero-actions">
+            <a class="btn" href="#portfolio">View portfolio</a>
+            <a class="btn-outline" href="#prints">Collect prints</a>
+          </div>
+        </div>
+        <div class="hero-panel fade">
+          <div id="heroSlides"></div>
+          <div class="hero-overlay">
+            <div class="hero-meta"><strong id="heroTitle">Veil of Ash</strong><span id="heroSeries">Threshold Hymns · Series I</span></div>
+            <div class="hero-counter" id="heroCounter">01 / 04</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="shell">
+        <div class="section-head fade">
+          <h2>Recommended stack</h2>
+          <p>This front-end prototype is ready to show the mood fast, and the production path should be Next.js with Vercel, a headless CMS, and custom edition-aware commerce.</p>
+        </div>
+        <div class="two">
+          <article class="panel fade"><ul class="list">
+            <li><strong>Front end</strong><span>Next.js on Vercel for SSL, clean URLs, responsive speed, and image optimisation.</span></li>
+            <li><strong>CMS</strong><span>Sanity or headless WordPress so you can upload work, edit text, and organise series yourself.</span></li>
+            <li><strong>Commerce</strong><span>Shopify custom storefront or WooCommerce for size, paper, frame variants and order handling.</span></li>
+            <li><strong>Edition logic</strong><span>Custom variant inventory that reduces remaining counts and marks sold-out editions automatically.</span></li>
+            <li><strong>Studio inbox</strong><span>Resend, SMTP, or Formspree routing for collector and curator contact.</span></li>
+          </ul></article>
+          <article class="panel fade"><ul class="list">
+            <li><strong>Visual restraint</strong><span>Muted palette, serif-led voice, fullscreen imagery, and generous negative space.</span></li>
+            <li><strong>Subtle motion</strong><span>Crossfades, opacity reveals, and careful hover states only on interactive elements.</span></li>
+            <li><strong>Collector flow</strong><span>Quiet print configuration with visible scarcity and no clutter around the art.</span></li>
+          </ul></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="portfolio">
+      <div class="shell">
+        <div class="section-head fade">
+          <h2>Portfolio gallery</h2>
+          <p>Series tabs keep the structure clear, and the fullscreen viewer lets each image breathe without visual noise.</p>
+        </div>
+        <div class="tabs fade" id="seriesTabs" role="tablist"></div>
+        <div class="gallery" id="galleryGrid"></div>
+      </div>
+    </section>
+
+    <section class="section" id="prints">
+      <div class="shell">
+        <div class="section-head fade">
+          <h2>Prints online</h2>
+          <p>Buyers can choose size, paper, and frame while the remaining edition count updates for each variant in real time.</p>
+        </div>
+        <div class="prints" id="printsGrid"></div>
+      </div>
+    </section>
+
+    <section class="section" id="delivery">
+      <div class="shell">
+        <div class="section-head fade">
+          <h2>Timeline</h2>
+          <p>A realistic build path keeps the aesthetic controlled while still covering commerce, CMS, QA, and handoff.</p>
+        </div>
+        <div class="two">
+          <article class="panel fade"><ul class="list">
+            <li><strong>Week 1</strong><span>Discovery, sitemap, wireframes, and content structure.</span></li>
+            <li><strong>Week 2</strong><span>Visual design, tone, responsive layouts, and motion system.</span></li>
+            <li><strong>Week 3</strong><span>CMS setup, storefront integration, edition logic, and staging deployment.</span></li>
+            <li><strong>Week 4</strong><span>Cross-device testing, image optimisation, SEO cleanup, SSL launch, and walkthrough.</span></li>
+          </ul></article>
+          <article class="panel fade"><ul class="list">
+            <li><strong>Live site</strong><span>SSL, clean URLs, and performance-oriented image delivery.</span></li>
+            <li><strong>Responsive QA</strong><span>Portfolio and print flows checked on desktop, tablet, and mobile.</span></li>
+            <li><strong>Edition accuracy</strong><span>Counts decrease by variant and sold-out combinations lock immediately.</span></li>
+            <li><strong>Walkthrough</strong><span>One-hour recording or call for uploads, text edits, and order management.</span></li>
+          </ul></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="contact">
+      <div class="shell">
+        <div class="section-head fade">
+          <h2>Contact studio</h2>
+          <p>A concise inquiry form for curators, galleries, and collectors, designed to feel premium rather than busy.</p>
+        </div>
+        <div class="contact">
+          <article class="panel fade">
+            <div class="contact-grid">
+              <div>
+                <h3 style="font-family:var(--font-display);font-size:var(--text-xl);font-weight:500;line-height:1;margin-bottom:.75rem;">Studio inbox</h3>
+                <p class="muted">Use this for acquisitions, gallery partnerships, curatorial requests, and private collector conversations. In production, this routes directly to your email and CRM.</p>
+                <p class="mini" style="margin-top:1rem;">Demo route: simulated studio inbox log below.</p>
+              </div>
+              <form id="contactForm" style="display:grid;gap:1rem;">
+                <div class="row">
+                  <div class="field"><label for="name">Name</label><input id="name" name="name" required></div>
+                  <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" required></div>
+                </div>
+                <div class="row">
+                  <div class="field"><label for="kind">Inquiry type</label><select id="kind" name="kind"><option>Collector inquiry</option><option>Gallery partnership</option><option>Curatorial request</option><option>Press / editorial</option></select></div>
+                  <div class="field"><label for="subject">Subject</label><input id="subject" name="subject" required></div>
+                </div>
+                <div class="field"><label for="message">Message</label><textarea id="message" name="message" required></textarea></div>
+                <div class="split"><p class="mini" id="contactStatus">Replies can be tagged by collector, curator, or gallery category.</p><button class="btn" type="submit">Send inquiry</button></div>
+              </form>
+            </div>
+          </article>
+          <article class="panel fade admin">
+            <div class="split"><h3 style="font-family:var(--font-display);font-size:var(--text-xl);font-weight:500;line-height:1;">Studio controls</h3><div style="display:flex;gap:.75rem;flex-wrap:wrap;"><button class="btn-outline" id="resetStock" type="button">Reset demo stock</button><button class="btn-ghost" id="toggleAdmin" type="button">Toggle quick editor</button></div></div>
+            <p class="mini" id="adminMsg">This simulates backend controls for adding work and managing limited editions yourself.</p>
+            <form id="adminForm" hidden style="display:grid;gap:1rem;">
+              <div class="row">
+                <div class="field"><label for="newTitle">New work title</label><input id="newTitle" placeholder="Example: Pilgrim Salt"></div>
+                <div class="field"><label for="newSeries">Series</label><select id="newSeries"></select></div>
+              </div>
+              <div class="field"><label for="newImage">Image URL</label><input id="newImage" placeholder="Paste high-resolution image URL"></div>
+              <div class="split"><p class="mini">This demo inserts the work directly into the portfolio.</p><button class="btn" type="submit">Add work</button></div>
+            </form>
+            <div class="log" id="activityLog"></div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer shell"><div class="footer-inner"><span>Prototype includes fullscreen portfolio, prints, contact, and variant-based edition logic.</span><span>Built for a quiet, symbolic fine-art presentation style.</span></div></footer>
+
+  <div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-label="Artwork viewer">
+    <div class="lightbox-inner">
+      <div class="light-top"><div><strong id="lightTitle">Artwork title</strong><br><span id="lightSeries"></span></div><div class="light-controls"><button class="light-btn" id="prevArt" aria-label="Previous artwork"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M15 18l-6-6 6-6"/></svg></button><button class="light-btn" id="nextArt" aria-label="Next artwork"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 6l6 6-6 6"/></svg></button><button class="light-btn" id="closeLight" aria-label="Close viewer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 6L6 18M6 6l12 12"/></svg></button></div></div>
+      <figure class="light-fig"><img id="lightImg" src="" alt="" width="1400" height="1600"></figure>
+    </div>
+  </div>
+
+  <script>
+    const portfolioSeries=[
+      {id:'threshold-hymns',label:'Threshold Hymns',works:[
+        {title:'Veil of Ash',year:'2026',image:'https://images.unsplash.com/photo-1515405295579-ba7b45403062?auto=format&fit=crop&w=1200&q=80'},
+        {title:'Candle Atlas',year:'2025',image:'https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1200&q=80'},
+        {title:'Nocturne Reliquary',year:'2026',image:'https://images.unsplash.com/photo-1493246507139-91e8fad9978e?auto=format&fit=crop&w=1200&q=80'},
+        {title:'Procession of Dust',year:'2025',image:'https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?auto=format&fit=crop&w=1200&q=80'}]},
+      {id:'salt-oracles',label:'Salt Oracles',works:[
+        {title:'Aster in Brine',year:'2026',image:'https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=1200&q=80'},
+        {title:'Pilgrim Salt',year:'2025',image:'https://images.unsplash.com/photo-1447752875215-b2761acb3c5d?auto=format&fit=crop&w=1200&q=80'},
+        {title:'Mercy Well',year:'2024',image:'https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=1200&q=80'},
+        {title:'Pale Meridian',year:'2026',image:'https://images.unsplash.com/photo-1502082553048-f009c37129b9?auto=format&fit=crop&w=1200&q=80'}]},
+      {id:'astral-quiet',label:'Astral Quiet',works:[
+        {title:'The Ninth Interval',year:'2026',image:'https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1200&q=80'},
+        {title:'Echo Chapel',year:'2025',image:'https://images.unsplash.com/photo-1511497584788-876760111969?auto=format&fit=crop&w=1200&q=80'},
+        {title:'Astral Quiet',year:'2024',image:'https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=1200&q=80'},
+        {title:'Starless Catechism',year:'2026',image:'https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1200&q=80'}]}
+    ];
+    const printSeed=[
+      {id:'veil-of-ash',title:'Veil of Ash',series:'Threshold Hymns',priceFrom:'From $820',image:'https://images.unsplash.com/photo-1515405295579-ba7b45403062?auto=format&fit=crop&w=1400&q=80',description:'Archival pigment print with ceremonial stillness and dense shadow detail.',variants:{'40 x 50 cm|Hahnemühle Photo Rag|Unframed':5,'40 x 50 cm|Hahnemühle Photo Rag|Framed in ash':2,'70 x 90 cm|Baryta Satin|Unframed':1,'70 x 90 cm|Baryta Satin|Framed in walnut':0}},
+      {id:'pilgrim-salt',title:'Pilgrim Salt',series:'Salt Oracles',priceFrom:'From $760',image:'https://images.unsplash.com/photo-1447752875215-b2761acb3c5d?auto=format&fit=crop&w=1400&q=80',description:'Warm mineral atmosphere with softer paper texture and collector-friendly scale options.',variants:{'30 x 40 cm|Cotton Rag|Unframed':8,'30 x 40 cm|Cotton Rag|Framed in oak':3,'60 x 80 cm|Baryta Satin|Unframed':2,'60 x 80 cm|Baryta Satin|Framed in blackened maple':1}},
+      {id:'the-ninth-interval',title:'The Ninth Interval',series:'Astral Quiet',priceFrom:'From $940',image:'https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1400&q=80',description:'A twilight square edition with richer blacks and stronger gallery-wall presence.',variants:{'50 x 50 cm|Photo Rag Metallic|Unframed':4,'50 x 50 cm|Photo Rag Metallic|Framed in ash':1,'90 x 90 cm|Baryta Satin|Unframed':1,'90 x 90 cm|Baryta Satin|Framed in smoked oak':0}}
+    ];
+    const heroWorks=[
+      {title:'Veil of Ash',series:'Threshold Hymns · Series I',image:'https://images.unsplash.com/photo-1515405295579-ba7b45403062?auto=format&fit=crop&w=1600&q=80'},
+      {title:'Pilgrim Salt',series:'Salt Oracles · Series II',image:'https://images.unsplash.com/photo-1447752875215-b2761acb3c5d?auto=format&fit=crop&w=1600&q=80'},
+      {title:'The Ninth Interval',series:'Astral Quiet · Series III',image:'https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1600&q=80'},
+      {title:'Nocturne Reliquary',series:'Threshold Hymns · Series I',image:'https://images.unsplash.com/photo-1493246507139-91e8fad9978e?auto=format&fit=crop&w=1600&q=80'}
+    ];
+    let activeSeries=portfolioSeries[0].id, flat=[], lightboxIndex=0, prints=JSON.parse(JSON.stringify(printSeed));
+    let activity=['Collector inquiry received for Veil of Ash, 70 x 90 cm, walnut frame.','Gallery reserve placed on The Ninth Interval, 50 x 50 cm, ash frame.','Homepage feature updated for Threshold Hymns series.'];
+    const tabs=document.getElementById('seriesTabs'), gallery=document.getElementById('galleryGrid'), printsGrid=document.getElementById('printsGrid'), log=document.getElementById('activityLog');
+    const lightbox=document.getElementById('lightbox'), lightImg=document.getElementById('lightImg'), lightTitle=document.getElementById('lightTitle'), lightSeries=document.getElementById('lightSeries');
+    const heroSlides=document.getElementById('heroSlides'), heroTitle=document.getElementById('heroTitle'), heroSeries=document.getElementById('heroSeries'), heroCounter=document.getElementById('heroCounter');
+    const setThemeButtonState=t=>{const b=document.querySelector('[data-theme-toggle]');b.setAttribute('aria-label',`Switch to ${t==='dark'?'light':'dark'} mode`);b.innerHTML=t==='dark'?'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="5"></circle><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"></path></svg>':'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 12.79A9 9 0 1 1 11.21 3A7.2 7.2 0 0 0 21 12.79Z"></path></svg>';};
+    (function(){const d=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',d);setThemeButtonState(d);document.querySelector('[data-theme-toggle]').addEventListener('click',()=>{const c=document.documentElement.getAttribute('data-theme'),n=c==='dark'?'light':'dark';document.documentElement.setAttribute('data-theme',n);setThemeButtonState(n);});})();
+    function flatten(){flat=portfolioSeries.flatMap(s=>s.works.map(w=>({...w,series:s.label,seriesId:s.id})));}
+    function renderHero(){heroSlides.innerHTML=heroWorks.map((w,i)=>`<div class="hero-slide ${i===0?'active':''}" style="background-image:url('${w.image}')"></div>`).join(''); let i=0; setInterval(()=>{const slides=[...document.querySelectorAll('.hero-slide')]; slides[i].classList.remove('active'); i=(i+1)%heroWorks.length; slides[i].classList.add('active'); heroTitle.textContent=heroWorks[i].title; heroSeries.textContent=heroWorks[i].series; heroCounter.textContent=`${String(i+1).padStart(2,'0')} / ${String(heroWorks.length).padStart(2,'0')}`;},4200);}
+    function renderTabs(){tabs.innerHTML=portfolioSeries.map(s=>`<button class="tab ${s.id===activeSeries?'active':''}" data-series="${s.id}" type="button">${s.label}</button>`).join(''); document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{activeSeries=b.dataset.series;renderTabs();renderGallery();}));}
+    function renderGallery(){const current=portfolioSeries.find(s=>s.id===activeSeries); gallery.innerHTML=current.works.map(w=>{const idx=flat.findIndex(i=>i.title===w.title&&i.seriesId===activeSeries); return `<article class="card fade" tabindex="0" role="button" aria-label="Open ${w.title}" data-index="${idx}"><img src="${w.image}" alt="${w.title} from the ${current.label} photography series" width="1200" height="1500" loading="lazy" decoding="async"><div class="cap"><div><strong>${w.title}</strong><span>${current.label}</span></div><span>${w.year}</span></div></article>`;}).join(''); document.querySelectorAll('.card').forEach(c=>{const open=()=>openLightbox(Number(c.dataset.index)); c.addEventListener('click',open); c.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open();}});});}
+    function openLightbox(i){lightboxIndex=i; const item=flat[lightboxIndex]; lightImg.src=item.image; lightImg.alt=`${item.title} from the ${item.series} series`; lightTitle.textContent=item.title; lightSeries.textContent=`${item.series} · ${item.year}`; lightbox.classList.add('open'); lightbox.setAttribute('aria-hidden','false'); document.body.style.overflow='hidden';}
+    function closeLightbox(){lightbox.classList.remove('open'); lightbox.setAttribute('aria-hidden','true'); document.body.style.overflow='';}
+    function stepLightbox(d){lightboxIndex=(lightboxIndex+d+flat.length)%flat.length; openLightbox(lightboxIndex);}
+    function options(v){return {sizes:[...new Set(Object.keys(v).map(k=>k.split('|')[0]))],papers:[...new Set(Object.keys(v).map(k=>k.split('|')[1]))],frames:[...new Set(Object.keys(v).map(k=>k.split('|')[2]))]};}
+    function renderPrints(){printsGrid.innerHTML=prints.map(p=>{const {sizes,papers,frames}=options(p.variants), firstKey=Object.keys(p.variants)[0], count=p.variants[firstKey]; return `<article class="print fade" data-print-id="${p.id}"><div class="print-visual"><img src="${p.image}" alt="${p.title} limited-edition print preview" width="1400" height="1100" loading="lazy" decoding="async"><span class="pill">Limited edition</span></div><div class="print-body"><div class="topline"><div><h3>${p.title}</h3><p class="muted">${p.series}</p></div><span class="price">${p.priceFrom}</span></div><p class="muted">${p.description}</p><div class="opt-grid"><div class="field"><label>Size</label><select data-role="size">${sizes.map(x=>`<option>${x}</option>`).join('')}</select></div><div class="field"><label>Paper</label><select data-role="paper">${papers.map(x=>`<option>${x}</option>`).join('')}</select></div><div class="field"><label>Frame</label><select data-role="frame">${frames.map(x=>`<option>${x}</option>`).join('')}</select></div></div><div class="status" data-role="status"><span class="dot ${count<=0?'sold':''}"></span><strong>${count<=0?'Sold out':`${count} editions remaining`}</strong><span>${firstKey.replaceAll('|',' · ')}</span></div><div class="split"><p class="mini">Counts update per variant to preserve scarcity accurately.</p><button class="btn" data-role="buy" type="button">Reserve this edition</button></div></div></article>`;}).join('');
+      document.querySelectorAll('.print').forEach(card=>{const id=card.dataset.printId,size=card.querySelector('[data-role="size"]'),paper=card.querySelector('[data-role="paper"]'),frame=card.querySelector('[data-role="frame"]'),status=card.querySelector('[data-role="status"]'),buy=card.querySelector('[data-role="buy"]');
+        function refresh(){const key=`${size.value}|${paper.value}|${frame.value}`, item=prints.find(x=>x.id===id), available=item.variants[key]??0; status.innerHTML=`<span class="dot ${available<=0?'sold':''}"></span><strong>${available<=0?'Sold out':`${available} editions remaining`}</strong><span>${key.replaceAll('|',' · ')}</span>`; buy.textContent=available<=0?'Sold out':'Reserve this edition'; buy.disabled=available<=0; buy.style.opacity=available<=0?'.5':'1'; buy.style.pointerEvents=available<=0?'none':'auto';}
+        [size,paper,frame].forEach(s=>s.addEventListener('change',refresh)); buy.addEventListener('click',()=>{const key=`${size.value}|${paper.value}|${frame.value}`, item=prints.find(x=>x.id===id); if((item.variants[key]??0)>0){item.variants[key]-=1; activity.unshift(`Reserved ${item.title}, ${key.replaceAll('|',', ')}. Remaining: ${item.variants[key]}.`); renderLog(); refresh(); document.getElementById('adminMsg').textContent=`${item.title} updated successfully. Variant stock is now ${item.variants[key]}.`;}}); refresh();
+      });}
+    function renderLog(){log.innerHTML=activity.slice(0,8).map(x=>`<div class="log-item"><span>${x}</span><span>${new Date().toLocaleDateString('en-GB',{day:'2-digit',month:'short'})}</span></div>`).join('');}
+    document.getElementById('contactForm').addEventListener('submit',e=>{e.preventDefault(); const fd=new FormData(e.target), name=fd.get('name'), kind=fd.get('kind'); activity.unshift(`Studio inquiry from ${name} logged under ${kind}.`); renderLog(); document.getElementById('contactStatus').textContent=`Inquiry queued for studio review. Category: ${kind}.`; e.target.reset();});
+    document.getElementById('toggleAdmin').addEventListener('click',()=>{const form=document.getElementById('adminForm'); form.hidden=!form.hidden; document.getElementById('adminMsg').textContent=form.hidden?'Quick editor hidden.':'Quick editor open. Add a new work to the selected series.';});
+    document.getElementById('newSeries').innerHTML=portfolioSeries.map(s=>`<option value="${s.id}">${s.label}</option>`).join('');
+    document.getElementById('adminForm').addEventListener('submit',e=>{e.preventDefault(); const title=document.getElementById('newTitle').value.trim(), seriesId=document.getElementById('newSeries').value, image=document.getElementById('newImage').value.trim(); if(!title||!image){document.getElementById('adminMsg').textContent='Please provide both a title and an image URL.'; return;} const series=portfolioSeries.find(s=>s.id===seriesId); series.works.unshift({title,year:String(new Date().getFullYear()),image}); flatten(); renderTabs(); renderGallery(); activity.unshift(`New portfolio work added to ${series.label}: ${title}.`); renderLog(); document.getElementById('adminMsg').textContent=`${title} added to ${series.label}.`; e.target.reset();});
+    document.getElementById('resetStock').addEventListener('click',()=>{prints=JSON.parse(JSON.stringify(printSeed)); renderPrints(); activity.unshift('Demo inventory reset to original edition counts.'); renderLog(); document.getElementById('adminMsg').textContent='Edition counts restored to the seeded studio inventory.';});
+    document.getElementById('closeLight').addEventListener('click',closeLightbox); document.getElementById('prevArt').addEventListener('click',()=>stepLightbox(-1)); document.getElementById('nextArt').addEventListener('click',()=>stepLightbox(1)); lightbox.addEventListener('click',e=>{if(e.target===lightbox)closeLightbox();}); window.addEventListener('keydown',e=>{if(!lightbox.classList.contains('open'))return; if(e.key==='Escape')closeLightbox(); if(e.key==='ArrowLeft')stepLightbox(-1); if(e.key==='ArrowRight')stepLightbox(1);});
+    flatten(); renderHero(); renderTabs(); renderGallery(); renderPrints(); renderLog();
+  </script>
+</body>
+</html>
